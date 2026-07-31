@@ -1,0 +1,226 @@
+
+/* =========================================
+   5. Main Content Layout
+   ========================================= */
+.main-content {
+    position: relative;
+    z-index: 10;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 100px 24px 48px;
+    width: 100%;
+    max-width: 1200px;
+    min-height: 300px;
+    margin: 40px auto;
+}
+
+/* =========================================
+   6. Premium Result Card Component
+   ========================================= */
+.glass-panel {
+    background: linear-gradient(145deg, rgba(30, 30, 35, 0.7), rgba(15, 15, 20, 0.6));
+    backdrop-filter: blur(40px);
+    -webkit-backdrop-filter: blur(40px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-top: 1px solid rgba(255, 255, 255, 0.15); 
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255,255,255,0.1);
+}
+
+.result-card {
+    border-radius: 24px;
+    width: 100%;
+    max-width: 840px;
+    overflow: hidden; 
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+    gap: 0;
+    min-height: 320px; /* تم تصغير الارتفاع الأدنى للبطاقة */
+}
+
+@media (min-width: 768px) {
+    .result-card {
+        flex-direction: row;
+        align-items: stretch; /* يحافظ على تساوي الطول بين الصورة والنص بدون أشرطة تمرير */
+    }
+}
+
+/* --- Poster Column --- */
+.poster-col {
+    width: 100%;
+    flex-shrink: 0;
+    overflow: hidden;
+}
+@media (min-width: 768px) {
+    .poster-col { width: 40%; }
+}
+
+.movie-poster {
+    width: 100%;
+    height: 100%; 
+    object-fit: cover;
+    display: block;
+    transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.poster-col:hover .movie-poster {
+    transform: scale(1.1);
+}
+
+/* --- Details Column --- */
+.details-col {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 24px; /* تقليل المسافات الجانبية لجعل المحتوى ملموماً أكثر */
+}
+
+@media (min-width: 768px) {
+    .details-col { 
+        width: 60%; 
+        padding: 32px; /* تقليل الفراغات الداخلية (Padding) على سطح المكتب لتقليص حجم البطاقة */
+    }
+}
+
+/* =========================================
+   7. Typography & Metadata
+   ========================================= */
+.movie-title {
+    font-family: var(--font-display);
+    font-size: 32px;
+    line-height: 1.1;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    color: var(--on-surface);
+    margin-bottom: 12px; /* تقليل الهامش السفلي */
+    background: linear-gradient(to right, #ffffff, #cccccc);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+@media (min-width: 768px) {
+    .movie-title { font-size: 48px; } /* تصغير العنوان قليلاً ليتناسب مع الحجم الجديد */
+}
+
+.metadata-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    font-size: 14px; /* تصغير الخط قليلاً */
+    font-weight: 500;
+    color: var(--on-surface-variant);
+    margin-bottom: 16px; /* تقليل الهامش السفلي */
+}
+
+.rating {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--primary);
+    background: rgba(255, 180, 171, 0.1);
+    padding: 4px 10px;
+    border-radius: 8px;
+}
+
+.rating-val { font-weight: 700; }
+
+.genre-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px; /* تقليل الهامش السفلي */
+}
+
+.chip {
+    padding: 6px 14px;
+    border-radius: 8px;
+    background-color: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: var(--on-surface);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+}
+
+.movie-desc {
+    font-size: 15px; /* تصغير الخط لتقليل المساحة التي يشغلها الوصف */
+    line-height: 1.5;
+    color: rgba(226, 226, 226, 0.7);
+    margin-bottom: 24px; /* تقليل المساحة بشكل كبير قبل الأزرار */
+    max-width: 90%;
+}
+
+/* =========================================
+   8. Buttons & Actions
+   ========================================= */
+.action-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px;
+    margin-top: auto;
+}
+
+.btn {
+    padding: 12px 24px; /* تصغير حجم الأزرار بشكل طفيف ليتناسب مع البطاقة الأصغر */
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: all 0.2s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.btn:active { transform: scale(0.97); }
+
+.btn-fill {
+    background-color: var(--on-surface);
+    color: var(--bg);
+    box-shadow: 0 4px 15px rgba(255, 255, 255, 0.2);
+}
+
+.btn-fill:hover { 
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(255, 255, 255, 0.3);
+}
+
+.btn-glass {
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--on-surface);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.btn-glass:hover {
+    background: rgba(255, 255, 255, 0.15);
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+.discovery-btn-wrapper {
+    margin-top: 48px;
+    display: flex;
+    justify-content: center;
+    width: 100%;
+}
+
+.btn-primary-outline {
+    background-color: transparent;
+    border: 2px solid var(--primary);
+    color: var(--primary);
+    font-size: 16px; 
+    padding: 16px 40px;
+    border-radius: 9999px; 
+}
+
+.btn-primary-outline:hover {
+    background-color: var(--primary);
+    color: #000;
+    box-shadow: 0 0 30px rgba(255, 180, 171, 0.4);
+}

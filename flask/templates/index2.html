@@ -1,0 +1,78 @@
+{% extends "main.html" %}
+{% block content %}
+    <main class="main-content">
+        {% for film in films %}
+        <!-- main Card -->
+            <div class="glass-panel result-card glow-red animate-fade-in-up">
+                <!-- Poster -->
+                <div class="poster-col">
+                    <img alt="The Boys Poster" class="movie-poster"  src="{{ film['image link'] }}"/>
+                </div>
+                
+                <!-- Details -->
+                <div class="details-col">
+                    <h1 class="movie-title">{{ film.title }}</h1>
+                    
+                    <
+                    <div class="metadata-row">
+                        <div class="rating">
+                            <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+                            <span class="rating-val">{{ film.rating }}</span>
+                        </div>
+                        <span>•</span>
+                        <span>{{ film.annee }}</span>
+                        <br>
+                        
+                        <!-- <span class="material-symbols-outlined">tv</span>
+                        <span>•</span> -->
+                        <span>{{ film['numbre of saison']}} Seasons</span>
+                        <span>•</span>
+                        <br>
+                        <span>32 Episodes</span>
+                        <span>•</span>
+                        
+                        
+                    </div>
+                    
+                    <!-- Genres -->
+                    <div class="genre-chips">
+                        <span class="chip">{{ film['genre'] }}</span>
+                        
+                    </div>
+                   
+                    
+                    <!-- Actions -->
+                    <div class="action-buttons">
+                        <button class="btn btn-fill glow-red-hover">
+                            <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+                            Watch Trailer
+                        </button>
+                        <button class="btn btn-glass glass-panel">
+                            <span class="material-symbols-outlined">favorite</span>
+                            Add to Watchlist
+                        </button>
+                        <button class="btn btn-glass glass-panel">
+                            <span class="material-symbols-outlined">info</span>
+                            More Details
+                        </button>
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+        <!-- Discovery Button -->
+         <form action="/index2" method="GET">
+            <div class="discovery-btn-wrapper">
+                <button class="btn btn-primary-outline glow-red">
+                    <span class="material-symbols-outlined">casino</span>
+                    Pick Another Random series
+                </button>
+            </div>
+         </form>
+        
+    </main>
+
+
+
+
+{% endblock  %}
+ 

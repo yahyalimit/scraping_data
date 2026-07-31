@@ -1,0 +1,33 @@
+{% extends "main.html" %}
+{% block content %}
+    <main class="main-content">
+        <div class="glass-panel fade-in">
+            <div class="hero-text">
+                <h1 class="hero-title">Discover Your Favourite Movie or Series</h1>
+                <p class="hero-desc">Explore our vast library and let us surprise you with something extraordinary.</p>
+            </div>
+            <div style="display: flex; gap: 18px;">
+                <form  action="/index2" method="GET">
+                    <button  type="submit" class="btn-random" >
+                        <span class="material-symbols-outlined icon">casino</span>
+                        Pick a Random series
+        
+                        <div class="ring-effect"></div>
+                    </button>
+                </form>
+                <form  action="/carte2" method="GET">
+                    <button  type="submit" class="btn-random" >
+                        <span class="material-symbols-outlined icon">casino</span>
+                        Pick a Random Movie
+                        <div class="ring-effect"></div>
+                    </button>
+                </form>
+            </div>
+
+            
+            
+        </div>
+    </main>
+
+
+{% endblock  %}

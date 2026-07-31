@@ -1,0 +1,31 @@
+{% extends "main.html" %}
+{% block content %}
+    <!-- Main Content -->
+    <main class="main-content2">
+        <h1 class="page-title">Top movies</h1>
+        
+        <div class="series-grid">
+            
+            {% for film in films %}
+            <article class="grid-card">
+                <div class="card-image-wrapper">
+                    <img src="{{ film['image link'] }}" alt="{{ film.title }}" class="card-image">
+                    {% if film.rating %}
+                    <div class="card-badge">★ {{ film.rating }}</div>
+                    {% endif %}
+                </div>
+                
+                <div class="card-info">
+                    <h2 class="card-title">{{ film.title }}</h2>
+                    <div class="card-metadata">
+                        <span>{{ film.year }}</span>
+                        <span class="dot"></span>
+                        <span>Movies</span>
+                    </div>
+                </div>
+            </article>
+            {% endfor %}
+
+        </div>
+    </main>
+{% endblock  %}

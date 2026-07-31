@@ -1,9 +1,17 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <title>Document</title>
-</head>
-<body>
+{% extends "index.html" %}
+{% block content %}
     <h1>home page </h1>
-</body>
-</html>
+    {% for post in posts  %}
+    <div>
+        <h1> {{post.titlee}} </h1>
+        <p> {{post.author}} on {{post.date}} </p>
+        <p> {{post.content}} </p>
+    </div>
+
+    {% endfor %}
+    
+    <a href="{{ url_for('about') }}" class="btn-link">to page About</a>
+    <a href="{{ url_for('login') }}" class="btn-link">to page login</a>
+
+
+{% endblock  %}

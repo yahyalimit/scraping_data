@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>OYO - Random Discovery</title>
+    <link rel="stylesheet" type="text/css" href="{{url_for('static' ,filename ='base2.css')}}">
+    <link rel="stylesheet" type="text/css" href="{{url_for('static' ,filename ='series1.css')}}">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com"/>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""/>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+
+    
+</head>
+<body>
+
+    <!-- Background Image with Overlay -->
+    <div class="bg-wrapper">
+        <div class="bg-image"></div>
+        <div class="bg-overlay"></div>
+    </div>
+
+    <!-- TopNavBar Component -->
+    <nav class="navbar" id="top-nav">
+        <div class="nav-container">
+            <!-- Brand -->
+            <a class="nav-brand" href="#">OYO</a>
+            
+            <!-- Navigation Links (Desktop) -->
+            <div class="nav-links">
+                <a href="#">Home</a>
+                <a href="#">Movies</a>
+                <a href="{{ url_for('series') }}">Series</a>
+                <a href="#">Genres</a>
+                <a href="#" class="active">Discover</a>
+            </div>
+            
+            <!-- Actions -->
+            <div class="nav-actions">
+                <button class="icon-btn">
+                    <span class="material-symbols-outlined">search</span>
+                </button>
+                <div class="avatar">
+                    <img alt="User profile avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA5Bk7faSNN4W_b_knWpsLgwmIQd5T2V9wpmUEB-k94PLq1MRd0SJeh8l9qVOD1WFEc0acXoNnPvRC3NXMcwX0sjbeDBGUVS07hZdlRhJlDIVQrIbeLbyIs_pKP3xPqH5oA59G5cDFYTW6Zoi9HYT7FC-C-dKO4MmlDNgGDFddEAUP0zIKYYOyYs0Xb0qT2N4qsij5_XmKGAX_mqyfkb-nCQb-r9z44dyoXI_VwDpQdcn3MoMCnCdcIgbxb6CDySi9rDfAgcRUtiWil"/>
+                </div>
+                <!-- Mobile Menu Toggle -->
+                <button class="icon-btn mobile-menu-btn">
+                    <span class="material-symbols-outlined">menu</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+        <!-- Main Content: The Grid -->
+    <main class="main-content">
+        <h1 class="page-title">Top Series</h1>
+        
+        <div class="series-grid">
+            
+            <!-- Card 1 -->
+            {% for film in films %}
+            <article class="grid-card">
+                <div class="card-image-wrapper">
+                    <!-- Replace src with your series thumbnail -->
+                    <img src="{{ film['image link'] }}" alt="Series Thumbnail" class="card-image">
+                    <div class="card-badge">★ {{ film.rating }}</div>
+                </div>
+                <div class="card-info">
+                    <h2 class="card-title">{{ film.title }}</h2>
+                    <div class="card-metadata">
+                        <span>{{ film.annee }}</span>
+                        <span class="dot"></span>
+                        <span>4 Seasons</span>
+                    </div>
+                </div>
+            </article>
+            {% endfor %}
+         
+        </div>
+    </main>
+
+
+    <script>
+        // Simple scroll effect for top nav
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('top-nav');
+            if (window.scrollY > 20) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+        });
+    </script>
+</body>
+</html>

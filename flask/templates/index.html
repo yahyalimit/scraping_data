@@ -1,5 +1,55 @@
 {% extends "base.html" %}
 
-{% block content  %}
-    <h1>test </h1>
-{% endblock content  %}
+{% block content %}
+
+
+<div class="movie-page">
+
+    {% for film in films %}
+
+        <div class="movie-card">
+
+            
+            <div class="movie-poster">
+
+                <img
+                    src="{{ film['image link'] }}"
+                    alt="{{ film.title }}"
+                >
+
+            </div>
+             
+            <div class="movie-info">
+                <h2>{{ film.title }}</h2>
+                <div class="movie-details">
+                    <span>
+                        ⭐ {{ film.rating }}
+                    </span>
+
+                    <span>
+                        🎬 {{ film['numbre of episode'] }}
+                    </span>
+                </div>
+                
+                <p>{{ film['genre'] }}</p>
+
+            </div>
+
+        </div>
+
+    {% endfor %}
+
+
+         <form class="{% if films %}bottom-random-form{% else %}center-random-form{% endif %}" action="/index" method="GET">
+
+            <button class="random-button" type="submit">  Pick Another Random Movie  </button>
+
+        </form>
+
+
+
+   
+
+</div>
+
+{% endblock content %}

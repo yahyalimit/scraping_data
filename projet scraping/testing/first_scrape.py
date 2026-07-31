@@ -12,7 +12,6 @@ data = soup.find_all("a" , class_="group")
 for item in data :
     
     print("----------------------")
-
     print(f"title : {item.find("div", class_="truncate").text}\n")
 
     print(f"rating : {item.find("div", class_="absolute").text}\n")

@@ -1,6 +1,6 @@
 import requests
 
-response =  requests.get("https://www.rottentomatoes.com/")
+response =  requests.get("https://www.themoviedb.org/movie")
 
 print(response.status_code)
-print(response.text[:4500])
+print(response.text[:3000])

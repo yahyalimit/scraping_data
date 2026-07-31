@@ -1,0 +1,79 @@
+{% extends "main.html" %}
+{% block content %}
+    <main class="main-content">
+        {% for film in films %}
+        <!-- Result Card -->
+            <div class="glass-panel result-card glow-red animate-fade-in-up">
+                <!-- Poster -->
+                <div class="poster-col">
+                    <img alt="The Boys Poster" class="movie-poster"  src="{{ film['image link'] }}"/>
+                </div>
+                
+                <!-- Details -->
+                <div class="details-col">
+                    <h1 class="movie-title">{{ film.title }}</h1>
+                    
+                    <!-- Metadata Row -->
+                    <div class="metadata-row">
+                        <div class="rating">
+                            <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+                            <span class="rating-val">8.6</span>
+                        </div>
+                        <span>•</span>
+                        <span>{{ film.year }}</span>
+                        <br>
+                        
+                        
+                        <span>{{ film['numbre of saison']}} Seasons</span>
+                        
+                        <span>•</span>
+                        <span>{{ film.time }}</span> 
+                        
+                    </div>
+                    
+                    <!-- Genres -->
+                    <div class="genre-chips">
+                        <span class="chip">{{ film['genre'] }}</span>
+                        
+                    </div>
+                    
+                    <!-- Overview -->
+                    <!-- <p class="movie-desc">
+                        "A group of vigilantes set out to take down corrupt superheroes who abuse their superpowers."
+                    </p> -->
+                    
+                    <!-- Actions -->
+                    <div class="action-buttons">
+                        <button class="btn btn-fill glow-red-hover">
+                            <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+                            Watch Trailer
+                        </button>
+                        <button class="btn btn-glass glass-panel">
+                            <span class="material-symbols-outlined">favorite</span>
+                            Add to Watchlist
+                        </button>
+                        <button class="btn btn-glass glass-panel">
+                            <span class="material-symbols-outlined">info</span>
+                            More Details
+                        </button>
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+        <!-- Discovery Button -->
+         <form action="/carte2" method="GET">
+            <div class="discovery-btn-wrapper">
+                <button class="btn btn-primary-outline glow-red">
+                    <span class="material-symbols-outlined">casino</span>
+                    Pick Another Random Movie
+                </button>
+            </div>
+         </form>
+        
+    </main>
+
+
+
+
+{% endblock  %}
+ 

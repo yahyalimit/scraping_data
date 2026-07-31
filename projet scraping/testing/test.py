@@ -1,7 +1,7 @@
 import requests 
 from bs4 import BeautifulSoup 
 
-response = requests.get("https://www.themoviedb.org/tv/top-rateds/")
+response = requests.get("https://www.themoviedb.org/")
 
 #print(response.text)
 soup = BeautifulSoup(response.text, "lxml")
