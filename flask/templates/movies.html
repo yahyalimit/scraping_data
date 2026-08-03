@@ -3,27 +3,128 @@
     <!-- Main Content -->
     <main class="main-content2">
         <h1 class="page-title">Top movies</h1>
+                <!-- fitre Content -->
         
-        <div class="series-grid">
+        <form action="/movies" method="GET" class="filters-section">
+            <p class="filters-title">Fine-tune your discovery (Optional)</p>
+            <div class="filters-grid">
+
+                <!-- Dropdown: Genre -->
+                <div class="filter-group">
+                    <label>Genre</label>
+                    <!-- The 'name' attribute is how Flask finds this data -->
+                    <select name="genre">
+                        <option value="all">All Genres</option>
+                        <option value="Action">Action</option>
+                        <option value="Adventure">Adventure</option>
+                        <option value="Animation">Animation</option>
+                        <option value="Comedy">Comedy</option>
+                        <option value="Crime">Crime</option>
+                        <option value="Drama">Drama</option>
+                        <option value="Family">Family</option>
+                        <option value="Fantasy">Fantasy</option>
+                        <option value="History">History</option>
+                        <option value="Horror">Horror</option>
+                        <option value="Music">Music</option>
+                        <option value="Mystery">Mystery</option>
+                        <option value="Romance">Romance</option>
+                        <option value="Sci-Fi">Sci-Fi</option>
+                        <option value="Thriller">Thriller</option>
+                        <option value="War">War</option>
+                        <option value="Western">Western</option>
+                    </select>
+
+                </div>
+
+                <!-- Dropdown: Rating -->
+                <!-- <div class="filter-group">
+                    <label>Rating</label>
+                    <select name="rating">
+                        <option value="all">Any Rating</option>
+                        <option value="9">Masterpiece (9.0+)</option>
+                        <option value="8.5">Great (8.5+)</option>
+                        <option value="8">Good (8.0+)</option>
+                    </select>
+                </div> -->
+
+                <!-- Dropdown: Year -->
+                <div class="filter-group">
+                    <label>Release Year</label>
+                    <select name="year">
+                        <option value="all">Any Year</option>
+                        <option value="2020">2020</option>
+                        <option value="2010">2010</option>
+                        <option value="2000">2000</option>
+                        <option value="1900">1900</option>
+                    </select>
+                </div>
+
+                <div class="apply-container">
+                    <button type="submit" class="btn-apply">
+                        Apply Filters
+                        <span class="material-symbols-outlined icon">tune</span>
+                    </button>
+                </div>
+            </div>
+        </form>
+
+    <!-- end fitre Content -->
+
+        
+       <div class="series-grid">
             
             {% for film in films %}
-            <article class="grid-card">
-                <div class="card-image-wrapper">
-                    <img src="{{ film['image link'] }}" alt="{{ film.title }}" class="card-image">
-                    {% if film.rating %}
-                    <div class="card-badge">★ {{ film.rating }}</div>
-                    {% endif %}
-                </div>
-                
-                <div class="card-info">
-                    <h2 class="card-title">{{ film.title }}</h2>
-                    <div class="card-metadata">
-                        <span>{{ film.year }}</span>
-                        <span class="dot"></span>
-                        <span>Movies</span>
+            
+            <!-- 1. البطاقة ديالك (رديناها كليكابل باش تحل النافذة) -->
+            <a href="#modal-{{ loop.index }}" style="text-decoration: none; color: inherit; display: block;">
+                <article class="grid-card">
+                    <div class="card-image-wrapper">
+                        <img src="{{ film['image link'] }}" alt="{{ film.title }}" class="card-image">
+                        {% if film.rating %}
+                        <div class="card-badge">★ {{ film.rating }}</div>
+                        {% endif %}
                     </div>
+                    
+                    <div class="card-info">
+                        <h2 class="card-title">{{ film.title }}</h2>
+                        <div class="card-metadata">
+                            <span>{{ film.year }}</span>
+                            <span class="dot"></span>
+                            <span>Movies</span>
+                        </div>
+                    </div>
+                </article>
+            </a>
+
+            <!-- 2. النافذة المنبثقة (Modal) الخاصة بهاد الفيلم (كتبقى مخفية حتى تكليكي) -->
+            <div id="modal-{{ loop.index }}" class="modal-overlay">
+                <div class="glass-modal">
+                    
+                    <!-- زر الإغلاق: كيرجع الرابط لـ # باش يخفي النافذة -->
+                    <a href="#" class="close-modal">&times;</a>
+                    
+                    <div class="modal-img">
+                        <img src="{{ film['image link'] }}" alt="{{ film.title }}">
+                    </div>
+                    
+                    <div class="modal-info">
+                        <h2>{{ film.title }}</h2>
+                        
+                        <div class="modal-meta">
+                            <span>{{ film.year }}</span>
+                            <!-- جبدنا المدة والنوع من الداتا ديالك -->
+                            <span>{{ film.time }}</span>
+                            <span>{{ film.genre }}</span>
+                        </div>
+                        
+                        <p class="modal-desc">{{ film.overview }}</p>
+                        
+                        <a href="{{ film.page_link }}" class="watch-btn" target="_blank">▶ Watch Now</a>
+                    </div>
+                    
                 </div>
-            </article>
+            </div>
+
             {% endfor %}
 
         </div>

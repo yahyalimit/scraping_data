@@ -26,25 +26,25 @@
     -webkit-backdrop-filter: blur(40px);
     border: 1px solid rgba(255, 255, 255, 0.05);
     border-top: 1px solid rgba(255, 255, 255, 0.15); 
-    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255,255,255,0.1);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255,255,255,0.1); /* تقليل الظل ليتناسب مع الحجم الجديد */
 }
 
 .result-card {
-    border-radius: 24px;
+    border-radius: 20px; /* تقليل استدارة الزوايا قليلاً */
     width: 100%;
-    max-width: 840px;
+    max-width: 820px; /* تم تقليص العرض الكلي من 840px إلى 720px */
     overflow: hidden; 
     display: flex;
     flex-direction: column;
     padding: 0;
     gap: 0;
-    min-height: 320px; /* تم تصغير الارتفاع الأدنى للبطاقة */
+    min-height: 260px; /* تم تقليص الارتفاع الأدنى من 320px إلى 260px */
 }
 
 @media (min-width: 768px) {
     .result-card {
         flex-direction: row;
-        align-items: stretch; /* يحافظ على تساوي الطول بين الصورة والنص بدون أشرطة تمرير */
+        align-items: stretch;
     }
 }
 
@@ -55,7 +55,8 @@
     overflow: hidden;
 }
 @media (min-width: 768px) {
-    .poster-col { width: 40%; }
+    /* إعطاء الصورة 35% من المساحة بدلاً من 40% لترك مساحة مريحة للنصوص في البطاقة الأصغر */
+    .poster-col { width: 35%; } 
 }
 
 .movie-poster {
@@ -76,13 +77,13 @@
     display: flex;
     flex-direction: column;
     justify-content: center;
-    padding: 24px; /* تقليل المسافات الجانبية لجعل المحتوى ملموماً أكثر */
+    padding: 20px; /* تقليل المسافات الجانبية */
 }
 
 @media (min-width: 768px) {
     .details-col { 
-        width: 60%; 
-        padding: 32px; /* تقليل الفراغات الداخلية (Padding) على سطح المكتب لتقليص حجم البطاقة */
+        width: 65%; /* تعويض المساحة المأخوذة من الصورة */
+        padding: 24px; /* تم تقليص الفراغات من 32px إلى 24px */
     }
 }
 
@@ -91,40 +92,41 @@
    ========================================= */
 .movie-title {
     font-family: var(--font-display);
-    font-size: 32px;
+    font-size: 26px; /* تصغير الخط للموبايل */
     line-height: 1.1;
     font-weight: 800;
     letter-spacing: -0.03em;
     color: var(--on-surface);
-    margin-bottom: 12px; /* تقليل الهامش السفلي */
+    margin-bottom: 8px; /* تقليل الهامش السفلي */
     background: linear-gradient(to right, #ffffff, #cccccc);
     -webkit-background-clip: text;
+    background-clip: text;
     -webkit-text-fill-color: transparent;
 }
 
 @media (min-width: 768px) {
-    .movie-title { font-size: 48px; } /* تصغير العنوان قليلاً ليتناسب مع الحجم الجديد */
+    .movie-title { font-size: 36px; } /* تصغير العنوان من 48px إلى 36px لسطح المكتب */
 }
 
 .metadata-row {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 12px;
-    font-size: 14px; /* تصغير الخط قليلاً */
+    gap: 10px;
+    font-size: 13px; /* تصغير الخط درجة واحدة */
     font-weight: 500;
     color: var(--on-surface-variant);
-    margin-bottom: 16px; /* تقليل الهامش السفلي */
+    margin-bottom: 12px; /* تقليل الهامش */
 }
 
 .rating {
     display: flex;
     align-items: center;
-    gap: 6px;
+    gap: 4px;
     color: var(--primary);
     background: rgba(255, 180, 171, 0.1);
-    padding: 4px 10px;
-    border-radius: 8px;
+    padding: 4px 8px;
+    border-radius: 6px;
 }
 
 .rating-val { font-weight: 700; }
@@ -132,27 +134,19 @@
 .genre-chips {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
-    margin-bottom: 16px; /* تقليل الهامش السفلي */
+    gap: 6px;
+    margin-bottom: 16px;
 }
 
 .chip {
-    padding: 6px 14px;
-    border-radius: 8px;
+    padding: 4px 12px; /* تصغير حجم الأزرار الوصفية */
+    border-radius: 6px;
     background-color: rgba(255, 255, 255, 0.08);
     border: 1px solid rgba(255, 255, 255, 0.1);
     color: var(--on-surface);
-    font-size: 13px;
+    font-size: 12px;
     font-weight: 500;
     letter-spacing: 0.02em;
-}
-
-.movie-desc {
-    font-size: 15px; /* تصغير الخط لتقليل المساحة التي يشغلها الوصف */
-    line-height: 1.5;
-    color: rgba(226, 226, 226, 0.7);
-    margin-bottom: 24px; /* تقليل المساحة بشكل كبير قبل الأزرار */
-    max-width: 90%;
 }
 
 /* =========================================
@@ -162,20 +156,21 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 16px;
+    gap: 8px;
     margin-top: auto;
 }
 
 .btn {
-    padding: 12px 24px; /* تصغير حجم الأزرار بشكل طفيف ليتناسب مع البطاقة الأصغر */
-    border-radius: 12px;
-    font-size: 14px;
+    padding: 10px 16px; /* تقليل مساحة الزر الداخلية */
+    border-radius: 10px; /* تصغير استدارة الزر */
+    font-size: 13px; /* تصغير خط الزر */
     font-weight: 600;
+    height: 44px; /* تم تقليص الارتفاع المبالغ فيه من 60px إلى 44px */
     letter-spacing: 0.02em;
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 8px;
+    gap: 4px;
     transition: all 0.2s cubic-bezier(0.25, 1, 0.5, 1);
 }
 
@@ -204,7 +199,7 @@
 }
 
 .discovery-btn-wrapper {
-    margin-top: 48px;
+    margin-top: 30px;
     display: flex;
     justify-content: center;
     width: 100%;

@@ -21,10 +21,6 @@
                         </div>
                         <span>•</span>
                         <span>{{ film.year }}</span>
-                        <br>
-                        
-                        
-                        <span>{{ film['numbre of saison']}} Seasons</span>
                         
                         <span>•</span>
                         <span>{{ film.time }}</span> 
@@ -38,9 +34,9 @@
                     </div>
                     
                     <!-- Overview -->
-                    <!-- <p class="movie-desc">
-                        "A group of vigilantes set out to take down corrupt superheroes who abuse their superpowers."
-                    </p> -->
+                    <p class="movie-desc">
+                        {{film.overview}}
+                    </p> 
                     
                     <!-- Actions -->
                     <div class="action-buttons">
@@ -52,10 +48,10 @@
                             <span class="material-symbols-outlined">favorite</span>
                             Add to Watchlist
                         </button>
-                        <button class="btn btn-glass glass-panel">
+                        <!-- <button class="btn btn-glass glass-panel">
                             <span class="material-symbols-outlined">info</span>
                             More Details
-                        </button>
+                        </button> -->
                     </div>
                 </div>
             </div>

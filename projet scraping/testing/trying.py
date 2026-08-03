@@ -22,7 +22,7 @@ data = {
     "include_softcore": "false",
 }
 
-resultat ={"title" : [],"image link":[],"year":[], "page_link":[], "genre":[], "time":[]}
+resultat ={"title" : [],"image link":[],"year":[], "page_link":[], "genre":[], "time":[],"overview":[]}
 
 for page in range(10):
     data["page"] = page
@@ -65,8 +65,12 @@ for page in range(10):
 
         time = soup2.select_one("span.runtime")
         runtime = time.text.strip() if time else "N/A"
-        print("time :", runtime)
 
+        overview =  soup2.select_one("div.overview p")
+
+        print("time :", runtime)
+        
+        print("overview :", overview.text.strip())
 
         
         print("-" * 40)
@@ -81,6 +85,7 @@ for page in range(10):
         resultat["page_link"].append(link["href"])
         resultat["genre"].append(genre)
         resultat["time"].append(runtime)
+        resultat["overview"].append(overview.text.strip())
 
 
 import pandas as pd 

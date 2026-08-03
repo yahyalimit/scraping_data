@@ -6,11 +6,15 @@
     <title>OYO - Random Discovery</title>
     <link rel="stylesheet" type="text/css" href="{{url_for('static' ,filename ='main1.css')}}">
     <link rel="stylesheet" type="text/css" href="{{url_for('static' ,filename ='base2.css')}}">
+    <link rel="stylesheet" type="text/css" href="{{url_for('static' ,filename ='carte2.css')}}">
     <link rel="stylesheet" type="text/css" href="{{url_for('static' ,filename ='series.css')}}">
     <link rel="stylesheet" type="text/css" href="{{url_for('static' ,filename ='index2.css')}}">
+    <link rel="stylesheet" type="text/css" href="{{url_for('static' ,filename ='movies.css')}}">
+
 
 
     <!-- Google Fonts -->
+     <link rel="stylesheet"href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
     <link rel="preconnect" href="https://fonts.googleapis.com"/>
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""/>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet"/>
@@ -28,7 +32,7 @@
     <nav class="navbar" id="top-nav">
         <div class="nav-container">
             <!-- logo -->
-            <a class="nav-brand" href="#">OYO</a>
+            <a class="nav-brand" href="/">OYO</a>
             
             <div class="nav-links">
                 <a href="/" class="{% if request.path == '/' %}active{% endif %}">Home</a>
@@ -38,15 +42,17 @@
             </div>
             
             <div class="nav-actions">
-                <button class="icon-btn">
-                    <span class="material-symbols-outlined">search</span>
-                </button>
+                {% if request.path == '/movies' or request.path == '/series' %}
+                    <div class="search-box">
+                        <i class="ri-search-line"></i>
+                        <input type="text" placeholder="Search series...">
+                    </div>
+                {% endif %}
                 <div class="avatar">
-                    <img alt="User profile avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA5Bk7faSNN4W_b_knWpsLgwmIQd5T2V9wpmUEB-k94PLq1MRd0SJeh8l9qVOD1WFEc0acXoNnPvRC3NXMcwX0sjbeDBGUVS07hZdlRhJlDIVQrIbeLbyIs_pKP3xPqH5oA59G5cDFYTW6Zoi9HYT7FC-C-dKO4MmlDNgGDFddEAUP0zIKYYOyYs0Xb0qT2N4qsij5_XmKGAX_mqyfkb-nCQb-r9z44dyoXI_VwDpQdcn3MoMCnCdcIgbxb6CDySi9rDfAgcRUtiWil"/>
                 </div>
-                <button class="icon-btn mobile-menu-btn">
+                <!-- <button class="icon-btn mobile-menu-btn">
                     <span class="material-symbols-outlined">menu</span>
-                </button>
+                </button> -->
             </div>
         </div>
     </nav>

@@ -1,0 +1,245 @@
+
+/* =========================================
+   5. Main Content Layout
+   ========================================= */
+.main-content {
+    position: relative;
+    z-index: 10;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 100px 24px 48px;
+    width: 100%;
+    max-width: 1200px;
+    min-height: 300px;
+    margin: 40px auto;
+}
+
+/* =========================================
+   6. Premium Result Card Component
+   ========================================= */
+.glass-panel {
+    background: linear-gradient(145deg, rgba(30, 30, 35, 0.7), rgba(15, 15, 20, 0.6));
+    backdrop-filter: blur(40px);
+    -webkit-backdrop-filter: blur(40px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-top: 1px solid rgba(255, 255, 255, 0.15); 
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255,255,255,0.1); /* تقليل الظل ليتناسب مع الحجم الجديد */
+}
+
+.result-card {
+    border-radius: 20px; /* تقليل استدارة الزوايا قليلاً */
+    width: 100%;
+    max-width: 820px; /* تم تقليص العرض الكلي من 840px إلى 720px */
+    overflow: hidden; 
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+    gap: 0;
+    min-height: 260px; /* تم تقليص الارتفاع الأدنى من 320px إلى 260px */
+}
+
+@media (min-width: 768px) {
+    .result-card {
+        flex-direction: row;
+        align-items: stretch;
+    }
+}
+
+/* --- Poster Column --- */
+.poster-col {
+    width: 100%;
+    flex-shrink: 0;
+    overflow: hidden;
+}
+@media (min-width: 768px) {
+    /* إعطاء الصورة 35% من المساحة بدلاً من 40% لترك مساحة مريحة للنصوص في البطاقة الأصغر */
+    .poster-col { width: 35%; } 
+}
+
+.movie-poster {
+    width: 100%;
+    height: 100%; 
+    object-fit: cover;
+    display: block;
+    transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.poster-col:hover .movie-poster {
+    transform: scale(1.1);
+}
+
+/* --- Details Column --- */
+/* --- Details Column --- */
+.details-col {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start; /* إجبار العناصر على الاصطفاف لليسار */
+    text-align: left; /* منع توسيط النص الموروث من الصفحة */
+    padding: 20px;
+}
+
+@media (min-width: 768px) {
+    .details-col { 
+        width: 65%; 
+        padding: 24px; 
+    }
+}
+
+/* =========================================
+   7. Typography & Metadata
+   ========================================= */
+.movie-title {
+    font-family: var(--font-display);
+    font-size: 26px; 
+    line-height: 1.1;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    color: var(--on-surface);
+    margin-bottom: 8px; 
+    background: linear-gradient(to right, #ffffff, #cccccc);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+@media (min-width: 768px) {
+    .movie-title { font-size: 32px; } /* تصغير العنوان قليلاً ليتناسب مع المساحة */
+}
+
+.metadata-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-start; /* ضمان محاذاة البيانات لليسار */
+    gap: 10px;
+    font-size: 13px; 
+    font-weight: 500;
+    color: var(--on-surface-variant);
+    margin-bottom: 12px; 
+}
+
+.rating {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    color: var(--primary);
+    background: rgba(255, 180, 171, 0.1);
+    padding: 4px 8px;
+    border-radius: 6px;
+}
+
+.rating-val { font-weight: 700; }
+
+.genre-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 16px;
+}
+
+.chip {
+    padding: 4px 12px; 
+    border-radius: 6px;
+    background-color: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: var(--on-surface);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+}
+
+/* حل مشكلة النص الطويل */
+.movie-desc {
+    font-size: 14px; 
+    line-height: 1.5;
+    color: rgba(226, 226, 226, 0.7);
+    margin-bottom: 24px; 
+    width: 100%;
+    /* هذه الأسطر تجبر النص على التوقف بعد 3 أسطر وإضافة (...) */
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    line-clamp: 3;
+    overflow: hidden;
+}
+
+/* =========================================
+   8. Buttons & Actions
+   ========================================= */
+.action-buttons {
+    display: flex;
+    flex-direction: row; /* إجبار الأزرار على التواجد جنباً إلى جنب */
+    align-items: center;
+    width: 100%; /* أخذ العرض بالكامل */
+    gap: 12px;
+    margin-top: auto;
+}
+
+.btn {
+    flex: 1; /* هذا الأمر السحري سيجعل الزرين ينقسمان 50/50 في المساحة */
+    padding: 10px 16px; 
+    border-radius: 10px; 
+    font-size: 13px; 
+    font-weight: 600;
+    height: 44px; 
+    letter-spacing: 0.02em;
+    flex-direction: row; /* C'est cette ligne qui force l'icône et le texte à être côte à côte */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: all 0.2s cubic-bezier(0.25, 1, 0.5, 1);
+    white-space: nowrap; /* منع النص من الانقسام لسطرين داخل الزر */
+}
+
+.btn:active { transform: scale(0.97); }
+
+.btn-fill {
+    background-color: var(--on-surface);
+    color: var(--bg);
+    box-shadow: 0 4px 15px rgba(255, 255, 255, 0.2);
+    border: none;
+}
+
+.btn-fill:hover { 
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(255, 255, 255, 0.3);
+}
+
+.btn-glass {
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--on-surface);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.btn-glass:hover {
+    background: rgba(255, 255, 255, 0.15);
+    border-color: rgba(255, 255, 255, 0.3);
+}
+
+.discovery-btn-wrapper {
+    margin-top: 30px;
+    display: flex;
+    justify-content: center;
+    width: 100%;
+}
+
+.btn-primary-outline {
+    background-color: transparent;
+    border: 2px solid var(--primary);
+    color: var(--primary);
+    font-size: 16px; 
+    padding: 16px 40px;
+    border-radius: 9999px; 
+}
+
+.btn-primary-outline:hover {
+    background-color: var(--primary);
+    color: #000;
+    box-shadow: 0 0 30px rgba(255, 180, 171, 0.4);
+}
