@@ -6,7 +6,7 @@
                 <!-- fitre Content -->
         
         <form action="/movies" method="GET" class="filters-section">
-            <p class="filters-title">Fine-tune your discovery (Optional)</p>
+            <p class="filters-title">Find your movie</p>
             <div class="filters-grid">
 
                 <!-- Dropdown: Genre -->
@@ -79,7 +79,7 @@
             <a href="#modal-{{ loop.index }}" style="text-decoration: none; color: inherit; display: block;">
                 <article class="grid-card">
                     <div class="card-image-wrapper">
-                        <img src="{{ film['image link'] }}" alt="{{ film.title }}" class="card-image">
+                        <img src="{{ film['image_link'] }}" alt="{{ film.title }}" class="card-image">
                         {% if film.rating %}
                         <div class="card-badge">★ {{ film.rating }}</div>
                         {% endif %}
@@ -104,7 +104,7 @@
                     <a href="#" class="close-modal">&times;</a>
                     
                     <div class="modal-img">
-                        <img src="{{ film['image link'] }}" alt="{{ film.title }}">
+                        <img src="{{ film['image_link'] }}" alt="{{ film.title }}">
                     </div>
                     
                     <div class="modal-info">

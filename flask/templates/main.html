@@ -31,7 +31,7 @@
 
     <nav class="navbar" id="top-nav">
         <div class="nav-container">
-            <!-- logo -->
+            
             <a class="nav-brand" href="/">OYO</a>
             
             <div class="nav-links">
@@ -43,17 +43,20 @@
             
             <div class="nav-actions">
                 {% if request.path == '/movies' or request.path == '/series' %}
-                    <div class="search-box">
-                        <i class="ri-search-line"></i>
-                        <input type="text" placeholder="Search series...">
-                    </div>
+                    <form action="{{ request.path }}" method="GET" class="search-form">
+                        <div class="search-box">
+                            <i class="ri-search-line"></i>
+                            <input type="text"  name="search" value="{{ search_query or '' }}" 
+                                placeholder="Search {{ 'movies' if request.path == '/movies' else 'series' }}..."
+                            >
+                        </div>
+                    </form>
                 {% endif %}
                 <div class="avatar">
+                   
                 </div>
-                <!-- <button class="icon-btn mobile-menu-btn">
-                    <span class="material-symbols-outlined">menu</span>
-                </button> -->
             </div>
+
         </div>
     </nav>
 

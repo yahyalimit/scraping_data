@@ -1,4 +1,4 @@
-from flask import Flask, render_template, url_for,flash,redirect
+from flask import Flask, render_template,flash,redirect ,url_for
 from form import RegistrationForm, loginForm
 
 app = Flask(__name__)

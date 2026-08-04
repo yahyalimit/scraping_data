@@ -3,7 +3,7 @@ from sqlalchemy import create_engine
 
 # 1. Load your CSV file
 # Replace 'your_data.csv' with the exact name of your CSV file
-csv_file_path = '/home/yahya/Documents/py/projet scraping/resultat_csv/data_serier1_nett.csv' 
+csv_file_path = '/home/yahya/Documents/py/projet scraping/resultat_csv/movies.csv' 
 df = pd.read_csv(csv_file_path)
 
 # 2. Set up your MySQL connection details
@@ -14,7 +14,7 @@ db_host = 'localhost'
 db_name = 'flask_app_db'
 
 # Create the connection engine
-engine = create_engine(f"mysql+pymysql://{db_user}:{db_password}@{db_host}/{db_name}")
+engine = create_engine(f"mysql+pymysql://{db_movies}:{db_password}@{db_host}/{db_name}")
 
 # 3. Name your new table
 table_name = 'users' # You can change this to whatever makes sense for your data
